@@ -1,33 +1,33 @@
-# MiniMax H3 — ноды для ComfyUI
+# MiniMax H3 custom nodes for ComfyUI
 
-## Установка в ComfyUI и на RunPod
+## Install locally or on RunPod
 
-1. Скачайте репозиторий через **Code → Download ZIP** и распакуйте архив.
-2. Скопируйте обе папки из архива прямо в `ComfyUI/custom_nodes/`. На RunPod используйте каталог активной установки ComfyUI, например `/workspace/ComfyUI/custom_nodes/`. Если ноды уже установлены, предварительно перенесите старые копии за пределы `custom_nodes`.
-3. Проверьте структуру папок.
+1. Select **Code → Download ZIP** on GitHub and extract the archive.
+2. Copy both node folders directly into the `custom_nodes` directory of your active ComfyUI installation. On RunPod, this is often `/workspace/ComfyUI/custom_nodes/`. If you have older copies, move them outside `custom_nodes` first.
+3. Check that each folder contains its own `__init__.py` file.
 
-```text
-ComfyUI/custom_nodes/
-├── ComfyUI-H3-ExactMasterMemory/
-│   └── __init__.py
-└── ComfyUI-H3RD-LongEdit/
-    └── __init__.py
-```
+   ```text
+   ComfyUI/custom_nodes/
+   ├── ComfyUI-H3-ExactMasterMemory/
+   │   └── __init__.py
+   └── ComfyUI-H3RD-LongEdit/
+       └── __init__.py
+   ```
 
-4. В терминале с активированным окружением ComfyUI проверьте зависимости.
+4. Activate the Python environment that runs ComfyUI and check the dependencies.
 
-```bash
-python -c "import av, cv2; print(cv2.FaceDetectorYN, cv2.DISOpticalFlow_create)"
-ffmpeg -version
-```
+   ```bash
+   python -c "import av, cv2; print(cv2.FaceDetectorYN, cv2.DISOpticalFlow_create)"
+   ffmpeg -version
+   ```
 
-Если отсутствует PyAV, выполните `python -m pip install av`. Если отсутствует OpenCV, выполните `python -m pip install opencv-python-headless`. При отсутствии FFmpeg установите его через пакетный менеджер системы.
+   If PyAV is missing, run `python -m pip install av`. If OpenCV is missing, run `python -m pip install opencv-python-headless`. Install FFmpeg through your system package manager if needed.
 
-5. Для установки Whisper с английской моделью по желанию выполните в том же окружении от пользователя ComfyUI
+5. Optional — Install Whisper and download the English model. Run these commands in the same environment and under the same user account as ComfyUI.
 
-```bash
-python -m pip install openai-whisper
-python -c "import whisper; whisper.load_model('small.en', device='cpu')"
-```
+   ```bash
+   python -m pip install openai-whisper
+   python -c "import whisper; whisper.load_model('small.en', device='cpu')"
+   ```
 
-6. Перезапустите ComfyUI и обновите страницу браузера.
+6. Restart ComfyUI and refresh your browser.
