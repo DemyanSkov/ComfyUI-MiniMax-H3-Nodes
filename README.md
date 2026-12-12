@@ -1,30 +1,20 @@
 # MiniMax H3 custom nodes for ComfyUI
 
-Includes H3RD LongEdit 2.4.10 and H3 Exact Master Memory 0.11.3.
+These two custom node packs add unique controls for editing longer videos in MiniMax H3 workflows.
+
+- **H3RD LongEdit 2.4.10** detects scene cuts, splits footage into segments, and lets you review or re-render individual segments before stitching them together.
+- **H3 Exact Master Memory 0.11.3** carries visual references across segments to help keep faces and colors consistent. It uses the original audio timeline to guide generation and preserves the source soundtrack in the final video.
 
 ## Installation
 
-Use a ComfyUI build with native MiniMax H3 support. Move any older standalone copies of these two packs outside `custom_nodes` first.
+1. Use a ComfyUI build with native MiniMax H3 support. If you already have standalone copies of either pack, move them outside `custom_nodes`.
+2. Activate the Python environment that runs ComfyUI. From the ComfyUI directory, run these commands as the same user who runs ComfyUI.
 
-From your ComfyUI directory, activate the Python environment used by ComfyUI and run:
+   ```bash
+   git clone https://github.com/DemyanSkov/ComfyUI-MiniMax-H3-Nodes.git custom_nodes/ComfyUI-MiniMax-H3-Nodes
+   python custom_nodes/ComfyUI-MiniMax-H3-Nodes/install.py
+   ```
 
-```bash
-git clone https://github.com/DemyanSkov/ComfyUI-MiniMax-H3-Nodes.git custom_nodes/ComfyUI-MiniMax-H3-Nodes
-python custom_nodes/ComfyUI-MiniMax-H3-Nodes/install.py
-```
+   The installer checks PyAV, OpenCV and FFmpeg. It also installs OpenAI Whisper and downloads the `small.en` model for English word timing. To skip Whisper, append `--skip-whisper` to the second command.
 
-Restart ComfyUI and refresh your browser. Keep both packages inside the cloned folder.
-
-## RunPod
-
-Open a terminal in JupyterLab. Adjust the paths to match your pod. For example, if ComfyUI is in `/work/ComfyUI` and its Python environment is in `/work/ai/venv`, run:
-
-```bash
-cd /work/ComfyUI/custom_nodes
-git clone https://github.com/DemyanSkov/ComfyUI-MiniMax-H3-Nodes.git
-/work/ai/venv/bin/python ComfyUI-MiniMax-H3-Nodes/install.py
-```
-
-Restart ComfyUI and refresh your browser.
-
-The installer checks PyAV, OpenCV and FFmpeg. It also installs OpenAI Whisper and downloads `small.en` under the current user account. Run it as the same user as ComfyUI. To skip Whisper, add `--skip-whisper` to the installer command.
+3. Keep both packs in the cloned folder. Restart ComfyUI and refresh your browser.
